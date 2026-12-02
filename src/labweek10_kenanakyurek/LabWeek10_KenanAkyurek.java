@@ -4,12 +4,15 @@
  */
 package labweek10_kenanakyurek;
 
+
+
 import javax.swing.*;
 import java.awt.*;
 
 public class LabWeek10_KenanAkyurek extends JFrame {
 
     private JTextField nameField;
+
     private JComboBox<String> workshopBox;
 
     private JRadioButton morningButton;
@@ -35,39 +38,61 @@ public class LabWeek10_KenanAkyurek extends JFrame {
 
         setLayout(new BorderLayout(10, 10));
 
-        JPanel formPanel = new JPanel(new GridLayout(8, 1, 5, 5));
+        
+
+        JPanel formPanel =
+                new JPanel(new GridLayout(7, 1, 5, 5));
+
         formPanel.setBorder(
-                BorderFactory.createTitledBorder("Workshop registration")
+                BorderFactory.createTitledBorder(
+                        "Workshop registration"
+                )
         );
 
-        JPanel namePanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        
 
-        namePanel.add(new JLabel("Participant name:"));
+        JPanel namePanel =
+                new JPanel(new FlowLayout(FlowLayout.LEFT));
 
-        nameField = new JTextField(20);
+        JLabel nameLabel =
+                new JLabel("Participant name:");
 
+        nameField =
+                new JTextField(20);
+
+        namePanel.add(nameLabel);
         namePanel.add(nameField);
+
+        
 
         JPanel workshopPanel =
                 new JPanel(new FlowLayout(FlowLayout.LEFT));
 
-        workshopPanel.add(new JLabel("Workshop:"));
+        JLabel workshopLabel =
+                new JLabel("Workshop:");
 
-        workshopBox = new JComboBox<>(
-                new String[]{
-                    "Select workshop",
-                    "Robotics",
-                    "Design",
-                    "Coding"
-                }
-        );
+        workshopBox =
+                new JComboBox<>(
+                        new String[]{
+                            "Robotics",
+                            "Design",
+                            "Coding"
+                        }
+                );
 
+        
+        workshopBox.setSelectedIndex(-1);
+
+        workshopPanel.add(workshopLabel);
         workshopPanel.add(workshopBox);
+
+        
 
         JPanel sessionPanel =
                 new JPanel(new FlowLayout(FlowLayout.LEFT));
 
-        sessionPanel.add(new JLabel("Session:"));
+        JLabel sessionLabel =
+                new JLabel("Session:");
 
         morningButton =
                 new JRadioButton("Morning");
@@ -75,58 +100,81 @@ public class LabWeek10_KenanAkyurek extends JFrame {
         afternoonButton =
                 new JRadioButton("Afternoon");
 
-        sessionGroup = new ButtonGroup();
+        sessionGroup =
+                new ButtonGroup();
 
         sessionGroup.add(morningButton);
         sessionGroup.add(afternoonButton);
 
+        sessionPanel.add(sessionLabel);
         sessionPanel.add(morningButton);
         sessionPanel.add(afternoonButton);
 
-        JPanel materialPanel =
+        
+
+        JPanel materialsPanel =
                 new JPanel(new FlowLayout(FlowLayout.LEFT));
 
-        materialPanel.add(
-                new JLabel("Optional materials:")
-        );
+        JLabel materialsLabel =
+                new JLabel("Optional materials:");
 
         materialsCheckBox =
-                new JCheckBox("Materials kit (+30 TL)");
+                new JCheckBox(
+                        "Materials kit (+30 TL)"
+                );
 
-        materialPanel.add(materialsCheckBox);
+        materialsPanel.add(materialsLabel);
+        materialsPanel.add(materialsCheckBox);
+
+        
 
         JPanel totalPanel =
                 new JPanel(new FlowLayout(FlowLayout.LEFT));
 
-        totalPanel.add(new JLabel("Total fee:"));
+        JLabel feeLabel =
+                new JLabel("Total fee:");
 
-        totalLabel = new JLabel("0 TL");
+        totalLabel =
+                new JLabel("0 TL");
 
+        totalPanel.add(feeLabel);
         totalPanel.add(totalLabel);
+
+        
 
         JPanel buttonPanel =
                 new JPanel(new FlowLayout(FlowLayout.LEFT));
 
-        confirmButton = new JButton("Confirm");
-        clearButton = new JButton("Clear");
+        confirmButton =
+                new JButton("Confirm");
+
+        clearButton =
+                new JButton("Clear");
 
         buttonPanel.add(confirmButton);
         buttonPanel.add(clearButton);
 
+        
+
         JPanel warningPanel =
                 new JPanel(new FlowLayout(FlowLayout.LEFT));
 
-        warningLabel = new JLabel(" ");
+        warningLabel =
+                new JLabel(" ");
 
         warningPanel.add(warningLabel);
+
+        
 
         formPanel.add(namePanel);
         formPanel.add(workshopPanel);
         formPanel.add(sessionPanel);
-        formPanel.add(materialPanel);
+        formPanel.add(materialsPanel);
         formPanel.add(totalPanel);
         formPanel.add(buttonPanel);
         formPanel.add(warningPanel);
+
+        
 
         JPanel summaryPanel =
                 new JPanel(new BorderLayout());
@@ -147,21 +195,25 @@ public class LabWeek10_KenanAkyurek extends JFrame {
                 BorderLayout.CENTER
         );
 
-        JPanel centerPanel =
+        
+
+        JPanel mainPanel =
                 new JPanel(
                         new GridLayout(1, 2, 10, 10)
                 );
 
-        centerPanel.setBorder(
+        mainPanel.setBorder(
                 BorderFactory.createEmptyBorder(
                         10, 10, 10, 10
                 )
         );
 
-        centerPanel.add(formPanel);
-        centerPanel.add(summaryPanel);
+        mainPanel.add(formPanel);
+        mainPanel.add(summaryPanel);
 
-        add(centerPanel, BorderLayout.CENTER);
+        add(mainPanel, BorderLayout.CENTER);
+
+        
 
         workshopBox.addActionListener(
                 e -> updateTotalFee()
@@ -181,6 +233,8 @@ public class LabWeek10_KenanAkyurek extends JFrame {
 
         setVisible(true);
     }
+
+    
 
     private void updateTotalFee() {
 
@@ -202,7 +256,8 @@ public class LabWeek10_KenanAkyurek extends JFrame {
             total = 120;
         }
 
-        if (total > 0
+        
+        if (workshop != null
                 && materialsCheckBox.isSelected()) {
 
             total += 30;
@@ -213,6 +268,8 @@ public class LabWeek10_KenanAkyurek extends JFrame {
         );
     }
 
+    
+
     private void confirmRegistration() {
 
         String name =
@@ -220,6 +277,8 @@ public class LabWeek10_KenanAkyurek extends JFrame {
 
         String workshop =
                 (String) workshopBox.getSelectedItem();
+
+        // Name validation
 
         if (name.isEmpty()) {
 
@@ -230,7 +289,9 @@ public class LabWeek10_KenanAkyurek extends JFrame {
             return;
         }
 
-        if (workshopBox.getSelectedIndex() == 0) {
+       
+
+        if (workshop == null) {
 
             warningLabel.setText(
                     "Select a workshop."
@@ -238,6 +299,8 @@ public class LabWeek10_KenanAkyurek extends JFrame {
 
             return;
         }
+
+        
 
         if (!morningButton.isSelected()
                 && !afternoonButton.isSelected()) {
@@ -249,6 +312,7 @@ public class LabWeek10_KenanAkyurek extends JFrame {
             return;
         }
 
+        
         warningLabel.setText(" ");
 
         String session;
@@ -283,11 +347,13 @@ public class LabWeek10_KenanAkyurek extends JFrame {
         );
     }
 
+    
+
     private void clearForm() {
 
         nameField.setText("");
 
-        workshopBox.setSelectedIndex(0);
+        workshopBox.setSelectedIndex(-1);
 
         sessionGroup.clearSelection();
 
@@ -299,6 +365,8 @@ public class LabWeek10_KenanAkyurek extends JFrame {
 
         totalLabel.setText("0 TL");
     }
+
+    
 
     public static void main(String[] args) {
 
